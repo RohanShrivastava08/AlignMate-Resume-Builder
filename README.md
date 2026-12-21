@@ -1,226 +1,134 @@
-# 🧠 AlignMate Resume Builder – AI-Powered ATS Resume Crafter
+<h1 align="center">AlignMate</h1>
 
-<img width="1470" alt="Image" src="https://github.com/user-attachments/assets/f5264748-7b71-4c71-9785-e558dbaca78b" />
+<p align="center">Build, refine and tailor a resume with a structured editor and AI-assisted feedback.</p>
 
-<img width="1470" alt="Image" src="https://github.com/user-attachments/assets/c2ae5fbc-57bf-4f19-b4f1-74ae1a7b73be" />
+<p align="center">
+  <img alt="Next.js" src="https://img.shields.io/badge/Next.js-111827?style=flat-square&amp;logo=nextdotjs&amp;logoColor=white" />
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&amp;logo=typescript&amp;logoColor=white" />
+  <img alt="Gemini" src="https://img.shields.io/badge/Gemini-4285F4?style=flat-square&amp;logo=googlegemini&amp;logoColor=white" />
+  <img alt="Genkit" src="https://img.shields.io/badge/Genkit-475569?style=flat-square&amp;logo=firebase&amp;logoColor=white" />
+</p>
 
-<img width="1470" alt="Image" src="https://github.com/user-attachments/assets/9ce7a0cd-981e-4d8e-be34-2bcc520619eb" />
+<p align="center">
+  <a href="#getting-started">Getting started</a> · <a href="https://github.com/RohanShrivastava08/AlignMate-Resume-Builder/issues">Report an issue</a>
+</p>
 
-- An intelligent, AI-assisted resume builder built for Indian job seekers and global professionals alike.
+![AlignMate application preview](https://github.com/user-attachments/assets/f5264748-7b71-4c71-9785-e558dbaca78b)
 
-- Create, optimize, and tailor job-winning, ATS-friendly resumes with real-time previews and Genkit AI workflows.
+## Overview
 
-- Built using Firebase Studio, Next.js (App Router), React, TypeScript, Tailwind CSS, ShadCN UI, and integrated with Genkit (Google Gemini).
+AlignMate combines a structured resume form, real-time plain-text preview and Gemini-powered optimization. It helps job seekers review their resume and tailor its wording to a job description while retaining control of the final content.
 
+## Key features
 
-## 📋 Table of Contents
-- Introduction
-- Features
-- Project Implementation Process
-- File Structure
-- Technology Stack
-- Installation
-- Usage
-- Screenshots
-- Contributing
-- License
-- Contact
+- Structured personal details, experience, skills, projects, education and optional sections.
+- Live plain-text preview and clipboard or `.txt` export.
+- AI-assisted optimization of existing resume text.
+- Job-description-based tailoring and estimated ATS-style feedback.
+- Resume review with suggested improvements.
 
-## 📘 Introduction
+## Technology stack
 
-- AlignMate is a futuristic resume-building platform that empowers users to generate powerful, tailored, and optimized resumes for any job role.
-- Whether you're a fresher or a seasoned professional, AlignMate brings AI into your job hunt—crafting ATS-compatible, professional resumes effortlessly.
+| Layer | Technologies |
+| --- | --- |
+| Application | Next.js 15 · React 18 · TypeScript |
+| UI | Tailwind CSS · shadcn/ui · next-themes |
+| AI | Genkit · Google Gemini |
+| Forms & schemas | React Hook Form · Zod |
 
+## Architecture
 
-## ✨ Features
-
-    🧠 AI Resume Generation
-→ Automatically builds a resume from structured form input using action verbs and quantifiable results.
-
-    🧰 AI Resume Optimization
-→ Paste your current resume and let the AI enhance content, formatting, and keyword alignment for better ATS performance.
-
-    🎯 AI Resume Tailoring
-→ Upload a job description and let AlignMate customize your resume to match it—skills, keywords, tone, and all.
-
-    📊 ATS Checker + AI Review
-→ Get an estimated ATS score, keyword match %, readability analysis, strengths, weaknesses, and improvement tips.
-
-    📝 Structured Resume Form
-→ Intuitive form to input personal details, work experience, skills, projects, education, and optional sections like hobbies.
-
-    🖼 Live Preview
-→ See your resume update in real-time with every change or AI enhancement.
-
-    ⬇️ Plain Text Export
-→ Download as .txt to easily paste into job portals or word processors—ensuring 100% ATS compatibility.
-
-    🌘 Modern UI/UX
-→ Responsive design built with Tailwind and ShadCN components. Fully supports Light/Dark mode.
-
-    📢 Landing Page
-→ Elegant landing page featuring features, templates, testimonials, and FAQs.
-
-## 🛠 Project Implementation Process
-
-#### 1. Structure & Form UX
-- Componentized form sections for Resume inputs (Job Title, Skills, Projects, etc.)
-- Responsive and minimal layout using Tailwind + ShadCN UI
-
-#### 2. AI Integration with Genkit
-- Google’s Gemini models power Genkit flows for resume generation, tailoring, and review
-- Multiple flows structured for reusability and performance
-
-#### 3. Resume Output
-- Text-only resumes for ATS accuracy
-- Cleanly formatted with bullet points and consistent tone
-
-
-## 📁 File Structure
-
-```bash
-alignmate-resume-builder/
-├── src/
-│   ├── app/                 # Next.js App Router (pages, layouts, globals)
-│   ├── components/
-│   │   ├── AlignAiResume/  # Resume builder, layout sections, feature blocks
-│   │   └── ui/             # ShadCN components
-│   ├── ai/                 # Genkit AI logic (flows, config)
-│   ├── lib/                # Utilities and Zod schema validation
-│   ├── hooks/              # Custom hooks
-├── public/                 # Static assets
-├── .env.local              # Environment variables (Google AI Key)
-├── next.config.ts          # Next.js config
-├── tailwind.config.ts      # Tailwind theme
-└── README.md
-
+```text
+Resume form or existing text → Genkit optimization / tailoring / review → editable preview → text export
 ```
 
-## 💻 Technology Stack
+## Getting started
 
-Category	Tech Used
+### 1. Clone and install
 
-🧠 AI Engine	Genkit (Google Gemini via Google AI Studio)
+Use a compatible Node.js version (Node.js 22.12+ recommended) and npm. The repository includes a package lockfile.
 
-⚛️ Framework	Next.js (App Router), React
-
-💅 Styling	Tailwind CSS, ShadCN UI, CSS Variables
-
-🔠 Language	TypeScript
-
-✅ Validation	Zod, React Hook Form
-
-🧪 State Management	React Hooks
-
-🧹 Linting/Formatting	ESLint, Prettier
-
-🚀 Deployment	Vercel (recommended)
-
-## 🛠 Installation
-
-Follow these steps to set up and run the Techny project locally:
-
-#### 1. Clone the repository
 ```bash
-git clone https://github.com/YourUsername/alignmate-resume-builder.git
-cd alignmate-resume-builder
-
+git clone https://github.com/RohanShrivastava08/AlignMate-Resume-Builder.git
+cd AlignMate-Resume-Builder
+npm ci
 ```
 
-#### 2. Install dependencies
+### 2. Configure the application
 
-```bash
-npm install
-# or
-yarn install
+Create `.env.local` in the repository root:
 
-```
-
-#### 3. Set Up Environment Variables
-
-- Create a .env.local file in the root:
-
-```bash
+```dotenv
 GOOGLE_API_KEY=your_google_ai_api_key
 ```
 
-Get your API key at: Google AI Studio
+Obtain a Google AI API key and keep it server-side. The configured model is Gemini 2.0 Flash; model availability depends on your Google account. If necessary, review `src/ai/genkit.ts` and select a supported model.
 
-#### 4. Run Genkit (AI server)
-
-```bash
-npm run genkit:dev
-# or for hot reload
-npm run genkit:watch
-```
-
-### 5. Run the app
+### 3. Start the development server
 
 ```bash
 npm run dev
 ```
-Visit: http://localhost:9002
 
-## 🚀 Usage
-- Fill in resume form sections step by step
-- Use AI to generate or tailor your resume
-- View real-time preview instantly
-- Download plain text for ATS-optimized submissions
-- Switch between dark and light modes
+Open `http://localhost:9002` (or the URL printed by the development server).
 
-🤖 AI Capabilities
+Optional: run the Genkit developer UI in a separate terminal using `npm run genkit:dev` or `npm run genkit:watch`.
 
-Feature	AI Flow	Input	Output
+## Usage
 
-Resume Generator	generate-resume.ts	 Form data (GenerateResumeInput)	Clean, ATS-ready plain text resume
+1. Fill in the structured resume form or supply existing resume text.
+2. Use optimization or tailoring with a relevant job description.
+3. Review all generated suggestions, verify claims and copy or download the final text.
 
-Resume Optimizer	optimize-resume.ts	Existing resume text	 Polished and reformatted text
+## Project structure
 
-Tailor & ATS	tailor-resume.ts	Resume text + Job  Description	Tailored resume + review breakdown
-
-
-
-## 📸 Screenshots
-
-<img width="1470" alt="Image" src="https://github.com/user-attachments/assets/f5264748-7b71-4c71-9785-e558dbaca78b" />
-
-<img width="1470" alt="Image" src="https://github.com/user-attachments/assets/c2ae5fbc-57bf-4f19-b4f1-74ae1a7b73be" />
-
-<img width="1470" alt="Image" src="https://github.com/user-attachments/assets/9ce7a0cd-981e-4d8e-be34-2bcc520619eb" />
-
-<img width="1470" alt="Image" src="https://github.com/user-attachments/assets/fd233ed4-d045-439a-bf7f-766effae344a" />
-
-<img width="1470" alt="Image" src="https://github.com/user-attachments/assets/8c901b93-4396-4368-bd30-cccde9c4a4ee" />
-
-<img width="1470" alt="Image" src="https://github.com/user-attachments/assets/5c910e29-4142-4869-aa9f-65152dbe4135" />
-
-## 🤝 Contributing
-We welcome community contributions! Follow the steps below to contribute:
-
-#### Fork the repository
-- Create a new branch:
-```bash
-git checkout -b feature/YourFeature
+```text
+src/app/                              # App Router
+src/components/AlignAiResume/          # Builder, form, preview and review modal
+src/components/AlignAiResume/ResumeFormSections/
+src/ai/flows/                          # Generate, optimize and tailor flows
+src/ai/genkit.ts                       # Gemini configuration
+src/lib/zod-schemas.ts                 # Form validation
+docs/                                  # Project blueprint
 ```
 
-- Commit your changes:
-```bash
-git commit -m 'Add your feature'
-```
+## Available scripts
 
-- Push to the branch:
-```bash
-git push origin feature/YourFeature
-```
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | `next dev --turbopack -p 9002` |
+| `npm run genkit:dev` | `genkit start -- tsx src/ai/dev.ts` |
+| `npm run genkit:watch` | `genkit start -- tsx --watch src/ai/dev.ts` |
+| `npm run build` | `next build` |
+| `npm run start` | `next start` |
+| `npm run lint` | `next lint` |
+| `npm run typecheck` | `tsc --noEmit` |
 
-- Open a pull request with detailed explanations of your changes.
+## Additional screenshots
 
-## 📄 License
+<details>
+<summary>View 5 additional project screenshots</summary>
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+![AlignMate screenshot 2](https://github.com/user-attachments/assets/c2ae5fbc-57bf-4f19-b4f1-74ae1a7b73be)
 
-## 📞 Contact
-For any questions or suggestions, feel free to reach out:
+![AlignMate screenshot 3](https://github.com/user-attachments/assets/9ce7a0cd-981e-4d8e-be34-2bcc520619eb)
 
-- Email: rohansh0808@gmail.com
-- GitHub: Rohansh0808
+![AlignMate screenshot 4](https://github.com/user-attachments/assets/fd233ed4-d045-439a-bf7f-766effae344a)
+
+![AlignMate screenshot 5](https://github.com/user-attachments/assets/8c901b93-4396-4368-bd30-cccde9c4a4ee)
+
+![AlignMate screenshot 6](https://github.com/user-attachments/assets/5c910e29-4142-4869-aa9f-65152dbe4135)
+
+</details>
+
+## Notes and limitations
+
+ATS-style scores are AI estimates, not validated results from a commercial ATS. Plain-text export does not guarantee acceptance by every employer. Resume text sent to Gemini may contain personal information; avoid entering sensitive details you do not wish to share with the provider.
+
+## Contributing
+
+Issues and pull requests with a clear description are welcome. For larger changes, please discuss the proposal first.
+
+## Author
+
+**Rohan Shrivastava** · [GitHub](https://github.com/RohanShrivastava08) · [Portfolio](https://minimal-ai-portfolio.vercel.app/) · [Peerlist](https://peerlist.io/rohansh08)
