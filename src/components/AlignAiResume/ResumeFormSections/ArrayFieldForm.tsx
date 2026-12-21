@@ -1,12 +1,12 @@
 "use client";
 
-import type { Control, FieldPath, FieldValues } from "react-hook-form";
+import type { Control, FieldArrayPath, FieldValues } from "react-hook-form";
 import { useFieldArray } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { PlusCircle, Trash2 } from "lucide-react";
 
-interface ArrayFieldFormProps<TFieldValues extends FieldValues, TFieldArrayName extends FieldPath<TFieldValues>> {
+interface ArrayFieldFormProps<TFieldValues extends FieldValues, TFieldArrayName extends FieldArrayPath<TFieldValues>> {
   control: Control<TFieldValues>;
   name: TFieldArrayName;
   renderItem: (index: number, remove: (index?: number | number[]) => void) => React.ReactNode;
@@ -14,7 +14,7 @@ interface ArrayFieldFormProps<TFieldValues extends FieldValues, TFieldArrayName 
   defaultItemValue: any; // Value for a new item
 }
 
-export function ArrayFieldForm<TFieldValues extends FieldValues, TFieldArrayName extends FieldPath<TFieldValues>>({
+export function ArrayFieldForm<TFieldValues extends FieldValues, TFieldArrayName extends FieldArrayPath<TFieldValues>>({
   control,
   name,
   renderItem,

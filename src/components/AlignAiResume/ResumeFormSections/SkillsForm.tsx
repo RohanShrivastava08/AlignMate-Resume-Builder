@@ -5,7 +5,7 @@ import type { UseFormReturn } from "react-hook-form";
 import type { GenerateResumeFormValues } from "@/lib/zod-schemas";
 import { FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { ArrayFieldForm } from "./ArrayFieldForm";
+import { StringArrayFieldForm } from "./StringArrayFieldForm";
 
 interface SkillsFormProps {
   form: UseFormReturn<GenerateResumeFormValues>;
@@ -16,8 +16,8 @@ const defaultSkillValue = "";
 
 export function SkillsForm({ form }: SkillsFormProps) {
   return (
-    <ArrayFieldForm
-      control={form.control}
+    <StringArrayFieldForm
+      form={form}
       name="skills" // Name of the field array in form values
       singularItemName="Skill"
       defaultItemValue={defaultSkillValue} // Value to append for a new skill

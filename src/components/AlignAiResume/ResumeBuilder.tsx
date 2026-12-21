@@ -108,10 +108,10 @@ const generatePlainTextPreview = (data: GenerateResumeFormValues | null): string
     data.projects.forEach(proj => {
        const hasName = proj.name && proj.name.trim() !== "";
        const hasDescription = proj.description && proj.description.trim() !== "";
-       const hasLiveLink = proj.liveLink && proj.liveLink.trim() !== "";
-       const hasGithubLink = proj.githubLink && proj.githubLink.trim() !== "";
+       const liveLink = proj.liveLink?.trim();
+       const githubLink = proj.githubLink?.trim();
 
-       if (hasName || hasDescription || hasLiveLink || hasGithubLink) {
+       if (hasName || hasDescription || liveLink || githubLink) {
         if (hasName) {
           preview += `${proj.name.trim().toUpperCase()}\n`;
         }
@@ -120,11 +120,11 @@ const generatePlainTextPreview = (data: GenerateResumeFormValues | null): string
             if (line.trim()) preview += `- ${line.trim()}\n`;
           });
         }
-        if (hasLiveLink) {
-          preview += `Live Link: ${proj.liveLink.trim()}\n`;
+        if (liveLink) {
+          preview += `Live Link: ${liveLink}\n`;
         }
-        if (hasGithubLink) {
-          preview += `GitHub Link: ${proj.githubLink.trim()}\n`;
+        if (githubLink) {
+          preview += `GitHub Link: ${githubLink}\n`;
         }
         preview += "\n"; 
       }
@@ -156,12 +156,12 @@ const generatePlainTextPreview = (data: GenerateResumeFormValues | null): string
     });
   }
   
-  const hasVolunteerExperience = data.volunteerExperience && data.volunteerExperience.length > 0 && 
-                                 data.volunteerExperience.some(vol => Object.values(vol).some(val => typeof val === 'string' && val && val.trim() !== ""));
+  const volunteerExperience = data.volunteerExperience ?? [];
+  const hasVolunteerExperience = volunteerExperience.some(vol => Object.values(vol).some(val => typeof val === 'string' && val && val.trim() !== ""));
   if (hasVolunteerExperience) {
     preview += "VOLUNTEER EXPERIENCE\n";
     preview += "--------------------\n";
-    data.volunteerExperience.forEach(vol => {
+    volunteerExperience.forEach(vol => {
       const hasOrganization = vol.organization && vol.organization.trim() !== "";
       const hasRole = vol.role && vol.role.trim() !== "";
       const hasStartDate = vol.startDate && vol.startDate.trim() !== "";
