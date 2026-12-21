@@ -10,7 +10,7 @@
  * - TailorResumeOutput - The return type for the tailorResume function.
  */
 
-import {ai} from '@/ai/genkit';
+import {ai, withModelFallback} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const TailorResumeInputSchema = z.object({
@@ -96,7 +96,10 @@ const tailorResumeFlow = ai.defineFlow(
     outputSchema: TailorResumeOutputSchema,
   },
   async input => {
-    const {output} = await tailorResumePrompt(input);
+    const {output} = await withModelFallback(
+      () => tailorResumePrompt(input),
+      () => tailorResumePrompt(input, {model: 'googleai/gemini-3.5-flash-lite'})
+    );
     if (!output) {
       // Handle case where the model returns no output at all
       return {

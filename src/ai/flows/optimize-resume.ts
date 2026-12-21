@@ -9,7 +9,7 @@
  * - OptimizeResumeOutput - The return type for the optimizeResumeFromText function.
  */
 
-import {ai} from '@/ai/genkit';
+import {ai, withModelFallback} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const OptimizeResumeInputSchema = z.object({
@@ -49,7 +49,10 @@ const optimizeResumeFlow = ai.defineFlow(
     outputSchema: OptimizeResumeOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
+    const {output} = await withModelFallback(
+      () => prompt(input),
+      () => prompt(input, {model: 'googleai/gemini-3.5-flash-lite'})
+    );
     return output!;
   }
 );

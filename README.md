@@ -123,6 +123,8 @@ docs/                                  # Project blueprint
 
 ## Notes and limitations
 
+If Gemini 3.8 Flash reports a service-unavailable error, the application makes one attempt with Gemini 3.5 Flash-Lite. Availability and quota still depend on the provider.
+
 ATS-style scores are AI estimates, not validated results from a commercial ATS. Plain-text export does not guarantee acceptance by every employer. Resume text sent to Gemini may contain personal information; avoid entering sensitive details you do not wish to share with the provider.
 
 ## Contributing

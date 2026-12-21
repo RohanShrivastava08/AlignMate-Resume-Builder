@@ -9,7 +9,7 @@
  * - GenerateResumeOutput - The return type for the generateResume function.
  */
 
-import {ai} from '@/ai/genkit';
+import {ai, withModelFallback} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const PersonalDetailsSchema = z.object({
@@ -190,7 +190,10 @@ const generateResumeFlow = ai.defineFlow(
     outputSchema: GenerateResumeOutputSchema, 
   },
   async input => {
-    const response = await prompt(input); 
+    const response = await withModelFallback(
+      () => prompt(input),
+      () => prompt(input, {model: 'googleai/gemini-3.5-flash-lite'})
+    ); 
     const textOutput = response.text;
     if (textOutput === null || textOutput === undefined) {
       console.warn('generateResumePrompt returned null or undefined text. Returning empty string.');
