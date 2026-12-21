@@ -124,7 +124,7 @@ const generatePlainTextPreview = (data: GenerateResumeFormValues | null): string
           preview += `Live Link: ${liveLink}\n`;
         }
         if (githubLink) {
-          preview += `GitHub Link: ${proj.githubLink.trim()}\n`;
+          preview += `GitHub Link: ${githubLink}\n`;
         }
         preview += "\n"; 
       }

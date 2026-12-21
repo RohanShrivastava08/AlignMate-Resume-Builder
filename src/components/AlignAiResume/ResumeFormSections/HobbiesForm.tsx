@@ -5,7 +5,7 @@ import type { UseFormReturn } from "react-hook-form";
 import type { GenerateResumeFormValues } from "@/lib/zod-schemas";
 import { FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { ArrayFieldForm } from "./ArrayFieldForm";
+import { StringArrayFieldForm } from "./StringArrayFieldForm";
 
 interface HobbiesFormProps {
   form: UseFormReturn<GenerateResumeFormValues>;
@@ -16,8 +16,8 @@ const defaultHobbyValue = "";
 
 export function HobbiesForm({ form }: HobbiesFormProps) {
   return (
-    <ArrayFieldForm
-      control={form.control}
+    <StringArrayFieldForm
+      form={form}
       name="hobbies" // Name of the field array in form values
       singularItemName="Hobby"
       defaultItemValue={defaultHobbyValue} // Value to append for a new hobby
