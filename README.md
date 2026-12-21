@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="#getting-started">Getting started</a> · <a href="https://github.com/RohanShrivastava08/AlignMate-Resume-Builder/issues">Report an issue</a>
+  <a href="https://align-mate-resume-builder.vercel.app/">Live demo</a> · <a href="#getting-started">Getting started</a> · <a href="https://github.com/RohanShrivastava08/AlignMate-Resume-Builder/issues">Report an issue</a>
 </p>
 
 ![AlignMate application preview](https://github.com/user-attachments/assets/f5264748-7b71-4c71-9785-e558dbaca78b)
@@ -62,7 +62,7 @@ Create `.env.local` in the repository root:
 GOOGLE_API_KEY=your_google_ai_api_key
 ```
 
-Obtain a Google AI API key and keep it server-side. The configured model is Gemini 2.0 Flash; model availability depends on your Google account. If necessary, review `src/ai/genkit.ts` and select a supported model.
+Obtain a Google AI API key and keep it server-side. The configured model is Gemini 3.8 Flash; model availability depends on your Google account. If necessary, review `src/ai/genkit.ts` and select a supported model.
 
 ### 3. Start the development server
 
@@ -131,4 +131,4 @@ Issues and pull requests with a clear description are welcome. For larger change
 
 ## Author
 
-**Rohan Shrivastava** · [GitHub](https://github.com/RohanShrivastava08) · [Portfolio](https://minimal-ai-portfolio.vercel.app/) · [Peerlist](https://peerlist.io/rohansh08)
+**Rohan Shrivastava** · [GitHub](https://github.com/RohanShrivastava08) · [Portfolio](https://minimal-portfolio-ten-chi.vercel.app/) · [Peerlist](https://peerlist.io/rohansh08)
